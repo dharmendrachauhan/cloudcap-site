@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   Terminal,
   Workflow,
+  Wrench,
   X,
 } from "lucide-react";
 
@@ -455,6 +456,16 @@ export default function Home() {
       tagline: "One-time encrypted links",
       detail:
         "Send passwords and keys with a link that self-destructs after it's read. Encrypted in your browser.",
+    },
+    {
+      name: "Admin & File Tools",
+      href: "https://tools.m365pro.io",
+      openLabel: "Open the tools",
+      extra: null as { label: string; href: string } | null,
+      icon: Wrench,
+      tagline: "Runs in your browser",
+      detail:
+        "Compress and convert images (HEIC, WebP, AVIF), PDF tools with OCR, Entra token & SAML decoder, ImmutableID/SID converter, subnet calculator and password generator.",
     },
     {
       name: "Low Views",
