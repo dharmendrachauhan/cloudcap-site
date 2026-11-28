@@ -465,7 +465,7 @@ export default function Home() {
       icon: Wrench,
       tagline: "Runs in your browser",
       detail:
-        "Compress and convert images (HEIC, WebP, AVIF), PDF tools with OCR, Entra token & SAML decoder, ImmutableID/SID converter, subnet calculator and password generator.",
+        "Image and PDF tools with OCR, certificate toolkit, Microsoft error-code lookup, M365 licence decoder, Entra token & SAML decoder, ImmutableID/SID converter, subnet and password tools.",
     },
     {
       name: "Low Views",
