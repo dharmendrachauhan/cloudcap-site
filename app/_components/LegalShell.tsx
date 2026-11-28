@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 // Shared header/footer for the policy and pricing pages.
 export const FOOTER_LINKS: [string, string][] = [
+  ["https://tools.m365pro.io", "free tools"],
   ["/pricing", "pricing"],
   ["/refund", "refunds"],
   ["/terms", "terms"],

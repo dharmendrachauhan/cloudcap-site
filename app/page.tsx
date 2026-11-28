@@ -829,6 +829,9 @@ export default function Home() {
             <a href="https://yt.m365pro.io" target="_blank" rel="noopener" className="hover:text-brand-400">
               Low Views
             </a>
+            <a href="https://tools.m365pro.io" target="_blank" rel="noopener" className="hover:text-brand-400">
+              free tools
+            </a>
             <a href="/pricing" className="hover:text-brand-400">
               pricing
             </a>
