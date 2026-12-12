@@ -11,16 +11,11 @@ import {
   Building2,
   Network,
   MapPin,
-  Cloud,
   Link2,
-  Lock,
   Mail,
   MailCheck,
   Menu,
   PlayCircle,
-  ShieldCheck,
-  Terminal,
-  Workflow,
   Wrench,
   X,
 } from "lucide-react";
@@ -149,8 +144,6 @@ function TerminalPanel() {
 
 type NavItem = { label: string; href: string; external?: boolean; note?: string };
 type NavEntry = { label: string; href: string; items?: NavItem[] };
-
-const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function DesktopNav({ nav }: { nav: NavEntry[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -289,103 +282,6 @@ function SectionHeading({ tag, title, intro }: { tag: string; title: string; int
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const coreServices = [
-    {
-      title: "Microsoft 365 Migrations",
-      category: "Microsoft 365",
-      icon: Cloud,
-      detail:
-        "Google Workspace, Exchange, and hybrid migrations to Microsoft 365 with minimal downtime, licensing guidance, and post-migration optimization.",
-    },
-    {
-      title: "SharePoint Migrations",
-      category: "Collaboration",
-      icon: Workflow,
-      detail:
-        "File share and SharePoint migrations, permissions redesign, governance policies, document libraries, and modern intranet builds.",
-    },
-    {
-      title: "Azure Infrastructure",
-      category: "Cloud",
-      icon: Cloud,
-      detail:
-        "Virtual machines, networking, storage, monitoring, backups, hybrid connectivity, and production-ready Azure deployments.",
-    },
-    {
-      title: "Security Assessments",
-      category: "Security",
-      icon: ShieldCheck,
-      detail:
-        "Conditional Access reviews, MFA enforcement, Microsoft Defender configuration, email authentication (DMARC/DKIM/SPF), and Zero Trust baselines.",
-    },
-    {
-      title: "PowerShell Automation",
-      category: "Automation",
-      icon: Terminal,
-      detail:
-        "Reporting scripts, compliance checks, onboarding workflows, bulk user management, and infrastructure automation.",
-    },
-    {
-      title: "Zero Trust Architecture",
-      category: "Security",
-      icon: Lock,
-      detail:
-        "Device compliance, Conditional Access policies, and continuous access evaluation across the tenant.",
-    },
-  ];
-
-  const portfolioProjects = [
-    {
-      title: "Google Workspace → Microsoft 365 Migration",
-      detail:
-        "Full tenant migration including mail, Drive, and calendar for a multi-site organization with staged cutover and user training.",
-      tags: ["M365", "Migration", "Google Workspace"],
-    },
-    {
-      title: "SharePoint Online Migration & Governance",
-      detail:
-        "Migrated on-premises file shares and legacy SharePoint sites, redesigned permissions, and implemented retention & sharing policies.",
-      tags: ["SharePoint", "Governance", "OneDrive"],
-    },
-    {
-      title: "Azure PostgreSQL & Hybrid Networking",
-      detail:
-        "Deployed managed PostgreSQL, configured VNets, private endpoints, and site-to-site VPN for secure hybrid access.",
-      tags: ["Azure", "PostgreSQL", "Networking"],
-    },
-    {
-      title: "Conditional Access & Zero Trust Rollout",
-      detail:
-        "Designed and deployed Conditional Access policies, MFA, device compliance, and continuous access evaluation across the tenant.",
-      tags: ["Entra ID", "Security", "Zero Trust"],
-    },
-  ];
-
-  const competencies = [
-    "Microsoft 365 & Exchange Online migrations",
-    "SharePoint governance and document management",
-    "Azure infrastructure and hybrid networking",
-    "Conditional Access, MFA, and Zero Trust",
-    "PowerShell automation and reporting",
-  ];
-
-  const techStack = [
-    "Microsoft 365",
-    "Exchange Online",
-    "SharePoint & OneDrive",
-    "Entra ID / Active Directory",
-    "Azure Infrastructure",
-    "Conditional Access",
-    "Microsoft Defender",
-    "Intune & MDM",
-    "PowerShell Automation",
-    "Firewalls & VPNs",
-    "DMARC / DKIM / SPF",
-    "Hybrid Cloud",
-    "Backup & DR",
-    "Zero Trust Architecture",
-  ];
-
   const tools = [
     {
       name: "goqk.link",
@@ -481,31 +377,18 @@ export default function Home() {
 
   const NAV: NavEntry[] = [
     {
-      label: "Services",
-      href: "#services",
-      items: coreServices.map((x) => ({ label: x.title, href: `#svc-${slug(x.title)}`, note: x.category })),
-    },
-    {
-      label: "Portfolio",
-      href: "#portfolio",
-      items: portfolioProjects.map((x) => ({ label: x.title, href: `#proj-${slug(x.title)}` })),
-    },
-    { label: "About", href: "#about" },
-    { label: "Capabilities", href: "#capabilities" },
-    {
-      label: "Tools",
+      label: "Free tools",
       href: "#tools",
       items: tools.flatMap((t) => [
         { label: t.name, href: t.href, external: true, note: t.tagline },
         ...(t.extra ? [{ label: `${t.name} ${t.extra.label}`, href: t.extra.href, external: true }] : []),
       ]),
     },
-    { label: "Pricing", href: "/pricing" },
-    { label: "Contact", href: "#contact" },
+    { label: "Services", href: "https://cloudcaptechnologies.com/services" },
+    { label: "Products", href: "https://cloudcaptechnologies.com/#products" },
+    { label: "Pricing", href: "https://cloudcaptechnologies.com/pricing" },
+    { label: "Contact", href: "https://cloudcaptechnologies.com/contact" },
   ];
-
-  const card =
-    "rounded-xl border border-slate-800 bg-slate-900/70 transition duration-300 hover:-translate-y-0.5 hover:border-brand-500/50 hover:shadow-xl hover:shadow-brand-500/5";
 
   return (
     <main className="relative min-h-screen overflow-x-clip bg-slate-950 font-sans text-slate-100">
@@ -519,7 +402,7 @@ export default function Home() {
                 CloudCap Technologies
               </span>
               <span className="block font-mono text-xs text-brand-500/70">
-                Microsoft 365 · Azure · Security
+                Free Microsoft 365 &amp; email tools
               </span>
             </span>
           </a>
@@ -592,35 +475,35 @@ export default function Home() {
           <div>
             <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1.5 font-mono text-xs text-brand-400">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-              infrastructure state: healthy
+              free · no sign-up · runs in your browser
             </p>
             <h1 className="mb-6 text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl lg:text-[2.9rem]">
-              Microsoft 365, Azure &amp;{" "}
+              Free Microsoft 365 &amp;{" "}
               <span className="bg-gradient-to-r from-brand-300 to-brand-500 bg-clip-text text-transparent">
-                Cybersecurity
+                email security
               </span>{" "}
-              Consulting.
+              tools.
             </h1>
             <p className="mb-8 max-w-xl text-lg leading-8 text-slate-400">
-              Helping organizations secure, migrate, automate and modernize their Microsoft 365, Azure and
-              SharePoint environments through practical consulting and hands-on engineering.
+              Email security checks, tenant lookup, header analysis, secret sharing and admin utilities, built by
+              the engineers at CloudCap Technologies. Free to use.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row">
               <a
-                href={`mailto:${EMAIL}`}
+                href="#tools"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-500/20 transition hover:bg-brand-400"
               >
-                Consult an Engineer <ArrowUpRight className="h-4 w-4" />
+                Browse the tools
               </a>
               <a
-                href="#services"
-                className="inline-flex justify-center rounded-lg border border-slate-700 px-6 py-3 font-semibold text-slate-200 transition hover:border-brand-500 hover:text-brand-400"
+                href="https://cloudcaptechnologies.com"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 px-6 py-3 font-semibold text-slate-200 transition hover:border-brand-500 hover:text-brand-400"
               >
-                Explore Services
+                CloudCap Technologies <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
             <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-slate-400">
-              {["Direct engineer access", "Microsoft 365 & Azure focused", "Hands-on delivery"].map((t) => (
+              {["Free to use", "No sign-up for most tools", "Built by Microsoft 365 engineers"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 text-emerald-400" strokeWidth={2.5} />
                   {t}
@@ -630,121 +513,6 @@ export default function Home() {
           </div>
 
           <TerminalPanel />
-        </div>
-      </section>
-
-      {/* Services */}
-      <section id="services" className="border-b border-slate-800/80 py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading tag="services" title="Focused consulting and hands-on engineering." />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {coreServices.map((service, i) => {
-              const Icon = service.icon;
-              return (
-                <Reveal key={service.title} delay={(i % 3) * 100} className="h-full">
-                  <div id={`svc-${slug(service.title)}`} className={`${card} flex h-full scroll-mt-32 flex-col p-6 target:border-brand-500 target:shadow-xl target:shadow-brand-500/10`}>
-                    <div className="mb-5 flex items-center justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-brand-500/30 bg-brand-500/10">
-                        <Icon className="h-5 w-5 text-brand-400" strokeWidth={1.5} />
-                      </span>
-                      <span className="font-mono text-xs text-slate-500">{service.category}</span>
-                    </div>
-                    <h3 className="mb-2 text-lg font-bold text-white">{service.title}</h3>
-                    <p className="text-sm leading-6 text-slate-400">{service.detail}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Portfolio */}
-      <section id="portfolio" className="border-b border-slate-800/80 bg-slate-900/30 py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading
-            tag="portfolio"
-            title="Selected project work."
-            intro="Representative engagements across migrations, infrastructure, and security."
-          />
-          <div className="grid gap-6 md:grid-cols-2">
-            {portfolioProjects.map((project, i) => (
-              <Reveal key={project.title} delay={(i % 2) * 100} className="h-full">
-                <div id={`proj-${slug(project.title)}`} className={`${card} h-full scroll-mt-32 p-6 target:border-brand-500 target:shadow-xl target:shadow-brand-500/10`}>
-                  <p className="mb-3 font-mono text-xs text-brand-500/80">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="mb-2 text-lg font-bold text-white">{project.title}</h3>
-                  <p className="mb-5 text-sm leading-6 text-slate-400">{project.detail}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md border border-slate-700 bg-slate-950/60 px-2.5 py-1 font-mono text-xs text-slate-400"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About */}
-      <section id="about" className="border-b border-slate-800/80 py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
-          <Reveal>
-            <p className="mb-3 font-mono text-sm text-brand-500">$ about</p>
-            <h2 className="mb-6 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-              Hands-on engineering for your Microsoft stack.
-            </h2>
-            <p className="mb-5 leading-8 text-slate-400">
-              CloudCap Technologies delivers senior-level Microsoft 365, Azure, SharePoint, and cybersecurity
-              work. Projects are executed with direct technical ownership — not handed off through multiple
-              layers of account management.
-            </p>
-            <p className="leading-8 text-slate-400">
-              Whether you need a clean migration, a security baseline, or ongoing infrastructure support, the
-              focus stays on practical outcomes and clear communication.
-            </p>
-          </Reveal>
-          <Reveal delay={150}>
-            <div className="rounded-xl border border-slate-800 bg-gradient-to-b from-slate-900 to-slate-900/40 p-8">
-              <p className="mb-1 font-mono text-xs text-brand-500">overview</p>
-              <h3 className="mb-1 text-2xl font-bold text-white">Core Competencies</h3>
-              <p className="mb-6 text-slate-400">Microsoft 365 · Azure · Security · Automation</p>
-              <ul className="space-y-3.5 text-sm text-slate-300">
-                {competencies.map((c) => (
-                  <li key={c} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15">
-                      <Check className="h-3 w-3 text-emerald-400" strokeWidth={3} />
-                    </span>
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Capabilities */}
-      <section id="capabilities" className="border-b border-slate-800/80 bg-slate-900/30 py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading tag="capabilities" title="Technologies & platforms." />
-          <div className="flex flex-wrap gap-2.5">
-            {techStack.map((item) => (
-              <span
-                key={item}
-                className="rounded-lg border border-slate-800 bg-slate-900/80 px-3.5 py-2 text-sm text-slate-300 transition hover:border-brand-500/50 hover:text-brand-300"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -808,19 +576,19 @@ export default function Home() {
               className="pointer-events-none absolute -bottom-32 left-1/2 h-72 w-[700px] -translate-x-1/2 rounded-full bg-brand-500/10 blur-3xl"
             />
             <div className="relative mx-auto max-w-2xl">
-              <p className="mb-3 font-mono text-sm text-brand-500">$ contact</p>
+              <p className="mb-3 font-mono text-sm text-brand-500">$ need-help</p>
               <h2 className="mb-6 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                Ready to talk about a project?
+                Need hands-on help with Microsoft 365?
               </h2>
               <p className="mx-auto mb-8 max-w-xl text-slate-400">
-                Migrations, security assessments, Azure work, SharePoint projects, or ongoing Microsoft 365
-                support — start with a short conversation.
+                Migrations, security reviews, Zero Trust and email security products from CloudCap Technologies,
+                the team behind these tools.
               </p>
               <a
-                href={`mailto:${EMAIL}`}
+                href="https://cloudcaptechnologies.com"
                 className="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-8 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/20 transition hover:bg-brand-400"
               >
-                <Mail className="h-4 w-4" /> {EMAIL}
+                Visit cloudcaptechnologies.com <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </div>
@@ -834,6 +602,9 @@ export default function Home() {
             <p>© {new Date().getFullYear()} CloudCap Technologies. All rights reserved.</p>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <a href="https://cloudcaptechnologies.com" className="hover:text-brand-400">
+              cloudcaptechnologies.com
+            </a>
             <a href="https://goqk.link" target="_blank" rel="noopener" className="hover:text-brand-400">
               goqk.link
             </a>
@@ -843,13 +614,13 @@ export default function Home() {
             <a href="https://tools.m365pro.io" target="_blank" rel="noopener" className="hover:text-brand-400">
               free tools
             </a>
-            <a href="/pricing" className="hover:text-brand-400">
+            <a href="https://cloudcaptechnologies.com/pricing" className="hover:text-brand-400">
               pricing
             </a>
-            <a href="/refund" className="hover:text-brand-400">
+            <a href="https://cloudcaptechnologies.com/refund" className="hover:text-brand-400">
               refunds
             </a>
-            <a href="/terms" className="hover:text-brand-400">
+            <a href="https://cloudcaptechnologies.com/terms" className="hover:text-brand-400">
               terms
             </a>
             <a href="/privacy" className="hover:text-brand-400">
