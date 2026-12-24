@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ThemeSwitch from "./_components/ThemeSwitch";
 import {
   ArrowUpRight,
   Check,
@@ -409,6 +410,8 @@ export default function Home() {
 
           <DesktopNav nav={NAV} />
 
+          <div className="flex items-center gap-2">
+          <ThemeSwitch />
           <div className="hidden items-center gap-2 lg:flex">
             <a
               href={LINKEDIN}
@@ -438,6 +441,7 @@ export default function Home() {
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
+          </div>
         </div>
 
         {menuOpen && (
