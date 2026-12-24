@@ -422,7 +422,7 @@ export default function Home() {
             </a>
             <a
               href={`mailto:${EMAIL}`}
-              className="inline-flex items-center gap-2 rounded-lg border border-brand-500/50 px-4 py-2 text-sm text-brand-400 transition hover:bg-brand-500 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-lg border border-brand-500/50 px-4 py-2 text-sm text-brand-400 transition hover:bg-brand-500 hover:text-on-accent"
             >
               <Mail className="h-4 w-4" strokeWidth={1.75} />
               {EMAIL}
@@ -445,7 +445,7 @@ export default function Home() {
             <MobileNav nav={NAV} onNavigate={() => setMenuOpen(false)} />
             <a
               href={`mailto:${EMAIL}`}
-              className="mt-5 flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-3 font-semibold text-white"
+              className="mt-5 flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-3 font-semibold text-on-accent"
             >
               <Mail className="h-4 w-4" /> {EMAIL}
             </a>
@@ -465,7 +465,7 @@ export default function Home() {
       <section id="home" className="relative overflow-hidden border-b border-slate-800/80">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(rgb(30_41_59/0.6)_1px,transparent_1px),linear-gradient(90deg,rgb(30_41_59/0.6)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
+          className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(var(--j-slate-800)_1px,transparent_1px),linear-gradient(90deg,var(--j-slate-800)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
         />
         <div
           aria-hidden
@@ -491,7 +491,7 @@ export default function Home() {
             <div className="flex flex-col gap-4 sm:flex-row">
               <a
                 href="#tools"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-500/20 transition hover:bg-brand-400"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-6 py-3 font-semibold text-on-accent shadow-lg shadow-brand-500/20 transition hover:bg-brand-400"
               >
                 Browse the tools
               </a>
@@ -586,7 +586,7 @@ export default function Home() {
               </p>
               <a
                 href="https://cloudcaptechnologies.com"
-                className="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-8 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/20 transition hover:bg-brand-400"
+                className="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-8 py-3.5 font-semibold text-on-accent shadow-lg shadow-brand-500/20 transition hover:bg-brand-400"
               >
                 Visit cloudcaptechnologies.com <ArrowUpRight className="h-4 w-4" />
               </a>
