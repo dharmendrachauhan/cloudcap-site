@@ -1,8 +1,80 @@
 @import "tailwindcss";
 
+/* Themes: Jade dark is the default; [data-theme] = classic (original blue) or jade-light, chosen with the header switch
+   (saved in localStorage cc-theme, applied before paint by public/theme.js).
+   Tailwind's slate/brand/white names are mapped onto these, so components keep their class names. */
 :root {
+  --background: #0f1e19;
+  --foreground: #dfede5;
+  --j-white: #f3faf6;
+  --j-on-accent: #0f1e19;
+  --j-brand-300: #b5dfcd;
+  --j-brand-400: #9dd5bf;
+  --j-brand-500: #8bcbb1;
+  --j-brand-600: #6fb89b;
+  --j-slate-100: #dfede5;
+  --j-slate-200: #cfe2d8;
+  --j-slate-300: #b9cfc3;
+  --j-slate-400: #91ad9f;
+  --j-slate-500: #7a9688;
+  --j-slate-600: #5d7a6c;
+  --j-slate-700: #2e4d41;
+  --j-slate-800: #203b31;
+  --j-slate-900: #142620;
+  --j-slate-950: #0f1e19;
+  --j-emerald-400: #8bcbb1;
+  --j-emerald-500: #6fb89b;
+  --j-select: rgb(139 203 177 / 0.35);
+  color-scheme: dark;
+}
+[data-theme="classic"] {
   --background: #0a1220;
   --foreground: #f1f5f9;
+  --j-white: #ffffff;
+  --j-on-accent: #ffffff;
+  --j-brand-300: #93b8ff;
+  --j-brand-400: #6fa3ff;
+  --j-brand-500: #4c8dff;
+  --j-brand-600: #2f6fe6;
+  --j-slate-100: #f1f5f9;
+  --j-slate-200: #e2e8f0;
+  --j-slate-300: #cbd5e1;
+  --j-slate-400: #94a3b8;
+  --j-slate-500: #64748b;
+  --j-slate-600: #475569;
+  --j-slate-700: #2d3d5a;
+  --j-slate-800: #1f2c44;
+  --j-slate-900: #101b30;
+  --j-slate-950: #0a1220;
+  --j-emerald-400: #34d399;
+  --j-emerald-500: #10b981;
+  --j-select: rgb(76 141 255 / 0.35);
+  color-scheme: dark;
+}
+
+[data-theme="jade-light"] {
+  --background: #f2f7f4;
+  --foreground: #142620;
+  --j-white: #142620;
+  --j-on-accent: #ffffff;
+  --j-brand-300: #3d8f75;
+  --j-brand-400: #2b7a62;
+  --j-brand-500: #2b7a62;
+  --j-brand-600: #1f5f4c;
+  --j-slate-100: #142620;
+  --j-slate-200: #1e352c;
+  --j-slate-300: #2f4a3f;
+  --j-slate-400: #4e6a5f;
+  --j-slate-500: #5f7b70;
+  --j-slate-600: #7d978b;
+  --j-slate-700: #b9d0c4;
+  --j-slate-800: #d2e3da;
+  --j-slate-900: #ffffff;
+  --j-slate-950: #f2f7f4;
+  --j-emerald-400: #1f8a5f;
+  --j-emerald-500: #1f8a5f;
+  --j-select: rgb(43 122 98 / 0.25);
+  color-scheme: light;
 }
 
 @theme inline {
@@ -11,15 +83,24 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Azure Navy theme: brand blue + navy-tinted neutrals */
-  --color-brand-300: #93b8ff;
-  --color-brand-400: #6fa3ff;
-  --color-brand-500: #4c8dff;
-  --color-brand-600: #2f6fe6;
-  --color-slate-950: #0a1220;
-  --color-slate-900: #101b30;
-  --color-slate-800: #1f2c44;
-  --color-slate-700: #2d3d5a;
+  --color-white: var(--j-white);
+  --color-on-accent: var(--j-on-accent);
+  --color-brand-300: var(--j-brand-300);
+  --color-brand-400: var(--j-brand-400);
+  --color-brand-500: var(--j-brand-500);
+  --color-brand-600: var(--j-brand-600);
+  --color-slate-100: var(--j-slate-100);
+  --color-slate-200: var(--j-slate-200);
+  --color-slate-300: var(--j-slate-300);
+  --color-slate-400: var(--j-slate-400);
+  --color-slate-500: var(--j-slate-500);
+  --color-slate-600: var(--j-slate-600);
+  --color-slate-700: var(--j-slate-700);
+  --color-slate-800: var(--j-slate-800);
+  --color-slate-900: var(--j-slate-900);
+  --color-slate-950: var(--j-slate-950);
+  --color-emerald-400: var(--j-emerald-400);
+  --color-emerald-500: var(--j-emerald-500);
 }
 
 html {
@@ -40,8 +121,8 @@ section[id] {
 }
 
 ::selection {
-  background: rgb(76 141 255 / 0.35);
-  color: #fff;
+  background: var(--j-select);
+  color: var(--foreground);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -55,3 +136,12 @@ section[id] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Theme switch (header, top right) */
+.thsw { display: inline-flex; gap: 2px; background: var(--j-slate-900); border: 1px solid var(--j-slate-800); border-radius: 999px; padding: 3px; }
+.thsw button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; background: transparent; border: 2px solid transparent; border-radius: 50%; cursor: pointer; }
+.thsw button:hover { background: var(--j-slate-800); }
+.thsw i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--j-slate-700); }
+html:not([data-theme]) .thsw [data-theme-set="jade"],
+html[data-theme="classic"] .thsw [data-theme-set="classic"],
+html[data-theme="jade-light"] .thsw [data-theme-set="jade-light"] { border-color: var(--j-brand-500); }
